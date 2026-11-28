@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chhoy Games</title>
+<meta name="description" content="Chhoy Games: strategy games you can play right in your browser. Start with Chhoy Clan, build a village, train an army and defend it from raiders.">
+<meta name="theme-color" content="#1b1442">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Chhoy Games">
+<meta property="og:description" content="Strategy games you can play right in your browser.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1b1442;
+    --dusk: #3a1a62;
+    --ember: #f08a4b;
+    --gold: #f4c542;
+    --lotus: #f2a6c8;
+    --cream: #fbf0d9;
+    --ink: #2a1236;
+    --serif: "Alegreya", Georgia, "Times New Roman", serif;
+    --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+  /* the temple at dusk is the one bold thing on the page */
+  .hero {
+    position: relative;
+    min-height: min(78vh, 640px);
+    display: flex;
+    align-items: flex-end;
+    background:
+      linear-gradient(90deg, rgba(27,20,66,.92) 0%, rgba(27,20,66,.55) 45%, rgba(27,20,66,0) 80%),
+      linear-gradient(0deg, var(--night) 0%, rgba(27,20,66,0) 32%),
+      url("img/hero.jpg") center 58% / cover no-repeat;
+  }
+  .hero-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: absolute;
+    top: 22px;
+    left: max(24px, calc((100vw - 1080px) / 2 + 24px));
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; }
+  h1 {
+    margin: 0 0 14px;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: .98;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 24px rgba(27,20,66,.6);
+  }
+  .lead {
+    margin: 0;
+    max-width: 30ch;
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    color: #f3e3c4;
+  }
+
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 8px 24px 72px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin: 40px 0 20px;
+  }
+
+  .game {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 36px;
+    align-items: center;
+    padding: 32px;
+    background: linear-gradient(135deg, #2a1b5c 0%, var(--dusk) 100%);
+    border: 1px solid rgba(244,197,66,.35);
+    border-radius: 20px;
+  }
+  .game img { width: 100%; height: auto; display: block; }
+  .game h3 {
+    margin: 0 0 8px;
+    font-family: var(--serif);
+    font-weight: 800;
+    font-size: 2rem;
+  }
+  .game p { margin: 0 0 22px; max-width: 52ch; color: #eadcc3; }
+  .play {
+    display: inline-block;
+    padding: 13px 26px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .play:hover { background: #ffd65e; transform: translateY(-2px); }
+
+  .soon {
+    margin-top: 20px;
+    padding: 22px 28px;
+    border: 1px dashed rgba(251,240,217,.3);
+    border-radius: 14px;
+    color: #cdbfe0;
+  }
+
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 24px 40px;
+    border-top: 1px solid rgba(251,240,217,.15);
+    color: #b6a8cf;
+    font-size: .95rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero { min-height: 70vh; }
+    .hero-inner { padding-bottom: 44px; }
+    .game { grid-template-columns: 1fr; gap: 20px; padding: 24px; text-align: left; }
+    .game img { width: 150px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .play { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a class="brand" href="./"><img src="favicon.png" alt="">Chhoy Games</a>
+  <div class="hero-inner">
+    <h1>Chhoy Games</h1>
+    <p class="lead">Strategy games you can play right in your browser.</p>
+  </div>
+</header>
+
+<main>
+  <h2>Play now</h2>
+
+  <article class="game">
+    <img src="img/shield.png" alt="Chhoy Clan shield with a golden crown and two crossed swords" width="513" height="520">
+    <div>
+      <h3>Chhoy Clan</h3>
+      <p>Build your village, train your army and defend it when raiders arrive. Then lead your soldiers into enemy villages to win coins and food.</p>
+      <a class="play" href="https://miyampv8-code.github.io/chhoy-clan/">Play Chhoy Clan</a>
+      <!-- when the game is on Google Play, add a second link here -->
+    </div>
+  </article>
+
+  <p class="soon">More games are on the way.</p>
+</main>
+
+<footer>© 2026 Chhoy Games</footer>
+
+</body>
+</html>
