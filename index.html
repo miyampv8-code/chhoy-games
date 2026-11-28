@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chhoy Games</title>
 <meta name="description" content="Chhoy Games: strategy games you can play right in your browser. Start with Chhoy Clan, build a village, train an army and defend it from raiders.">
-<meta name="theme-color" content="#1b1442">
+<meta name="theme-color" content="#140f33">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Chhoy Games">
@@ -13,177 +13,216 @@
 <meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #1b1442;
+    --night: #140f33;
     --dusk: #3a1a62;
     --ember: #f08a4b;
     --gold: #f4c542;
     --lotus: #f2a6c8;
     --cream: #fbf0d9;
-    --ink: #2a1236;
     --serif: "Alegreya", Georgia, "Times New Roman", serif;
     --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--night);
-    color: var(--cream);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--night); color: var(--cream);
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  /* the temple at dusk is the one bold thing on the page */
+  /* top bar: glass strip that stays on screen */
+  .bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    background: rgba(20,15,51,.55);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(251,240,217,.12);
+  }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav { display: flex; align-items: center; gap: 22px; font-weight: 500; }
+  .nav a { text-decoration: none; color: #e9dcc6; }
+  .nav a:hover { color: #fff; }
+  .nav .btn { padding: 9px 20px; font-size: .95rem; }
+
+  .btn {
+    display: inline-block; padding: 14px 30px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffd85e, var(--ember));
+    color: #2a1236; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 28px rgba(240,138,75,.35);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(240,138,75,.5); }
+  .btn.ghost { background: rgba(251,240,217,.08); color: var(--cream); box-shadow: inset 0 0 0 1px rgba(251,240,217,.35); }
+  .btn.ghost:hover { background: rgba(251,240,217,.16); }
+
+  /* hero: the temple at dusk with the shield floating in front */
   .hero {
-    position: relative;
-    min-height: min(78vh, 640px);
-    display: flex;
-    align-items: flex-end;
+    position: relative; min-height: 100vh; display: flex; align-items: center;
+    padding: 110px 0 90px;
     background:
-      linear-gradient(90deg, rgba(27,20,66,.92) 0%, rgba(27,20,66,.55) 45%, rgba(27,20,66,0) 80%),
-      linear-gradient(0deg, var(--night) 0%, rgba(27,20,66,0) 32%),
-      url("img/hero.jpg") center 58% / cover no-repeat;
+      linear-gradient(90deg, rgba(20,15,51,.9) 0%, rgba(20,15,51,.45) 55%, rgba(20,15,51,.1) 100%),
+      linear-gradient(0deg, var(--night) 0%, rgba(20,15,51,0) 30%),
+      url("img/hero.jpg") center 60% / cover no-repeat;
   }
-  .hero-inner {
-    width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 24px 64px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: absolute;
-    top: 22px;
-    left: max(24px, calc((100vw - 1080px) / 2 + 24px));
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1.25rem;
-    text-decoration: none;
-  }
-  .brand img { width: 36px; height: 36px; border-radius: 50%; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
   h1 {
-    margin: 0 0 14px;
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: clamp(3rem, 9vw, 5.5rem);
-    line-height: .98;
-    letter-spacing: -0.01em;
-    text-shadow: 0 2px 24px rgba(27,20,66,.6);
+    margin: 0 0 18px; font-family: var(--serif); font-weight: 900;
+    font-size: clamp(3.2rem, 8.5vw, 6.4rem); line-height: .95; letter-spacing: -0.015em;
+    background: linear-gradient(180deg, #fff4d6 10%, var(--gold) 60%, var(--ember) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 24px rgba(20,15,51,.55));
   }
-  .lead {
-    margin: 0;
-    max-width: 30ch;
-    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-    color: #f3e3c4;
+  .lead { margin: 0 0 32px; max-width: 32ch; font-size: clamp(1.15rem, 2.4vw, 1.4rem); color: #f6e8cb; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-shield { display: flex; justify-content: center; position: relative; }
+  .hero-shield::before {
+    content: ""; position: absolute; width: 78%; aspect-ratio: 1; top: 8%;
+    background: radial-gradient(circle, rgba(244,197,66,.55), rgba(240,138,75,.18) 55%, transparent 72%);
+    filter: blur(14px);
   }
+  .hero-shield img {
+    position: relative; width: min(100%, 360px); height: auto;
+    filter: drop-shadow(0 24px 40px rgba(0,0,0,.5));
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-14px); } }
 
-  main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 8px 24px 72px;
-  }
-  h2 {
-    font-family: var(--serif);
-    font-weight: 700;
-    font-size: 1.75rem;
-    margin: 40px 0 20px;
-  }
+  section { padding: 84px 0; }
+  h2 { margin: 0 0 12px; font-family: var(--serif); font-weight: 800; font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.1; }
+  .sub { margin: 0 0 40px; max-width: 52ch; color: #d9cbb3; }
 
-  .game {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 36px;
-    align-items: center;
-    padding: 32px;
-    background: linear-gradient(135deg, #2a1b5c 0%, var(--dusk) 100%);
-    border: 1px solid rgba(244,197,66,.35);
-    border-radius: 20px;
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card {
+    padding: 28px; border-radius: 22px;
+    background: linear-gradient(160deg, rgba(251,240,217,.09), rgba(251,240,217,.03));
+    border: 1px solid rgba(251,240,217,.14);
   }
-  .game img { width: 100%; height: auto; display: block; }
-  .game h3 {
-    margin: 0 0 8px;
-    font-family: var(--serif);
-    font-weight: 800;
-    font-size: 2rem;
-  }
-  .game p { margin: 0 0 22px; max-width: 52ch; color: #eadcc3; }
-  .play {
-    display: inline-block;
-    padding: 13px 26px;
-    background: var(--gold);
-    color: var(--ink);
-    font-weight: 700;
-    text-decoration: none;
-    border-radius: 999px;
-    transition: transform .15s ease, background .15s ease;
-  }
-  .play:hover { background: #ffd65e; transform: translateY(-2px); }
+  .card svg { width: 44px; height: 44px; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.5rem; font-weight: 800; }
+  .card p { margin: 0; color: #d9cbb3; }
 
-  .soon {
-    margin-top: 20px;
-    padding: 22px 28px;
-    border: 1px dashed rgba(251,240,217,.3);
-    border-radius: 14px;
-    color: #cdbfe0;
+  .feature {
+    display: grid; grid-template-columns: 260px 1fr; gap: 44px; align-items: center;
+    padding: 40px; border-radius: 28px;
+    background: linear-gradient(135deg, #2c1d66 0%, var(--dusk) 60%, #6a2a6e 100%);
+    border: 1px solid rgba(244,197,66,.4);
+    box-shadow: 0 30px 70px rgba(0,0,0,.35);
   }
+  .feature img { width: 100%; height: auto; display: block; filter: drop-shadow(0 16px 26px rgba(0,0,0,.45)); }
+  .feature h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 900; font-size: 2.4rem; line-height: 1.05; }
+  .feature p { margin: 0 0 26px; max-width: 50ch; color: #eadcc3; }
 
-  footer {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 28px 24px 40px;
-    border-top: 1px solid rgba(251,240,217,.15);
-    color: #b6a8cf;
-    font-size: .95rem;
-  }
+  .soon { margin-top: 22px; padding: 22px 28px; border: 1px dashed rgba(251,240,217,.3); border-radius: 16px; color: #cdbfe0; }
 
-  @media (max-width: 640px) {
-    .hero { min-height: 70vh; }
-    .hero-inner { padding-bottom: 44px; }
-    .game { grid-template-columns: 1fr; gap: 20px; padding: 24px; text-align: left; }
-    .game img { width: 150px; }
+  footer { padding: 34px 0 46px; border-top: 1px solid rgba(251,240,217,.14); color: #b6a8cf; font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+  footer a { text-decoration: none; border-bottom: 1px solid rgba(182,168,207,.4); }
+
+  @media (max-width: 820px) {
+    .hero { min-height: auto; padding: 120px 0 70px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-shield { order: -1; }
+    .hero-shield img { width: 190px; }
+    .cards { grid-template-columns: 1fr; }
+    .feature { grid-template-columns: 1fr; padding: 28px; gap: 22px; }
+    .feature img { width: 150px; }
+    .nav a:not(.btn) { display: none; }
+    section { padding: 60px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .play { transition: none; }
+    .hero-shield img { animation: none; }
+    .btn { transition: none; }
   }
 </style>
 </head>
 <body>
 
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.png" alt="" width="34" height="34">Chhoy Games</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#games">Our games</a>
+    </nav>
+  </div>
+</div>
+
 <header class="hero">
-  <a class="brand" href="./"><img src="favicon.png" alt="">Chhoy Games</a>
-  <div class="hero-inner">
-    <h1>Chhoy Games</h1>
-    <p class="lead">Strategy games you can play right in your browser.</p>
+  <div class="wrap">
+    <div>
+      <h1>Chhoy Games</h1>
+      <p class="lead">Free strategy games you can play in your browser or install on Android.</p>
+      <div class="actions">
+        <a class="btn" href="#games">Browse games</a>
+        <a class="btn ghost" href="#about">Why play here</a>
+      </div>
+    </div>
   </div>
 </header>
 
-<main>
-  <h2>Play now</h2>
-
-  <article class="game">
-    <img src="img/shield.png" alt="Chhoy Clan shield with a golden crown and two crossed swords" width="513" height="520">
-    <div>
-      <h3>Chhoy Clan</h3>
-      <p>Build your village, train your army and defend it when raiders arrive. Then lead your soldiers into enemy villages to win coins and food.</p>
-      <a class="play" href="https://miyampv8-code.github.io/chhoy-clan/">Play Chhoy Clan</a>
-      <!-- when the game is on Google Play, add a second link here -->
+<section id="about">
+  <div class="wrap">
+    <h2>Pick a game and play</h2>
+    <p class="sub">Every game here is made by Chhoy Games. There is nothing to sign up for, and you can start in a few seconds.</p>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#f4c542" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M17 10v28l22-14z"/></svg>
+        <h3>Play instantly</h3>
+        <p>Open a game in your browser and play. No download and no account.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#f2a6c8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 38h6"/></svg>
+        <h3>Phone or computer</h3>
+        <p>The games work on a phone, a tablet or a computer.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#f08a4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 8v24M14 24l10 10 10-10M10 40h28"/></svg>
+        <h3>Android app</h3>
+        <p>Games with an Android app have a download button on their card.</p>
+      </div>
     </div>
-  </article>
+  </div>
+</section>
 
-  <p class="soon">More games are on the way.</p>
-</main>
+<section id="games" style="padding-top:0">
+  <div class="wrap">
+    <h2>Our games</h2>
+    <p class="sub">Choose a game.</p>
+    <!-- TO ADD A GAME: copy this whole <article> block, paste it below it,
+         then change the picture, the name, the text and the button links. -->
+    <article class="feature">
+      <img src="img/shield.png" alt="" width="513" height="520">
+      <div>
+        <h3>Chhoy Clan</h3>
+        <p>Build your village, train your army and defend it when raiders arrive. Then lead your soldiers into enemy villages to win coins and food.</p>
+        <div class="actions">
+          <a class="btn" href="https://miyampv8-code.github.io/chhoy-clan/">Play in browser</a>
+          <!-- when this game's APK is ready, remove these comment marks:
+          <a class="btn ghost" href="https://github.com/miyampv8-code/chhoy-clan/releases/latest/download/chhoy-clan.apk">Download for Android</a>
+          -->
+          <!-- when it is on Google Play, add a "Google Play" button here -->
+        </div>
+      </div>
+    </article>
+    <p class="soon">More games are on the way.</p>
+  </div>
+</section>
 
-<footer>© 2026 Chhoy Games</footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Chhoy Games</span>
+    <a href="https://miyampv8-code.github.io/">Visit CHHOYED</a>
+  </div>
+</footer>
 
 </body>
 </html>
