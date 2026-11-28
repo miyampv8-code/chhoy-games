@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chhoy Games</title>
 <meta name="description" content="Chhoy Games: strategy games you can play right in your browser. Start with Chhoy Clan, build a village, train an army and defend it from raiders.">
-<meta name="theme-color" content="#140f33">
+<meta name="theme-color" content="#0b1626">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Chhoy Games">
 <meta property="og:description" content="Strategy games you can play right in your browser.">
-<meta property="og:image" content="img/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800;900&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #140f33;
+    --night: #0b1626;
+    --brand: #e55a30;
     --dusk: #3a1a62;
     --ember: #f08a4b;
     --gold: #f4c542;
@@ -39,7 +39,7 @@
   /* top bar: glass strip that stays on screen */
   .bar {
     position: fixed; inset: 0 0 auto 0; z-index: 10;
-    background: rgba(20,15,51,.55);
+    background: rgba(11,22,38,.6);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(251,240,217,.12);
   }
@@ -53,29 +53,41 @@
 
   .btn {
     display: inline-block; padding: 14px 30px; border-radius: 999px;
-    background: linear-gradient(135deg, #ffd85e, var(--ember));
-    color: #2a1236; font-weight: 700; text-decoration: none;
-    box-shadow: 0 8px 28px rgba(240,138,75,.35);
+    background: linear-gradient(135deg, #ff8a5c, var(--brand));
+    color: #0b1626; font-weight: 700; text-decoration: none;
+    box-shadow: 0 8px 28px rgba(229,90,48,.35);
     transition: transform .15s ease, box-shadow .15s ease;
   }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(240,138,75,.5); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(229,90,48,.5); }
   .btn.ghost { background: rgba(251,240,217,.08); color: var(--cream); box-shadow: inset 0 0 0 1px rgba(251,240,217,.35); }
   .btn.ghost:hover { background: rgba(251,240,217,.16); }
 
   /* hero: the temple at dusk with the shield floating in front */
   .hero {
     position: relative; min-height: 100vh; display: flex; align-items: center;
-    padding: 110px 0 90px;
+    padding: 110px 0 90px; overflow: hidden;
     background:
-      linear-gradient(90deg, rgba(20,15,51,.9) 0%, rgba(20,15,51,.45) 55%, rgba(20,15,51,.1) 100%),
-      linear-gradient(0deg, var(--night) 0%, rgba(20,15,51,0) 30%),
-      url("img/hero.jpg") center 60% / cover no-repeat;
+      radial-gradient(60% 50% at 82% 10%, rgba(229,90,48,.34), transparent 70%),
+      radial-gradient(50% 45% at 6% 95%, rgba(70,120,210,.25), transparent 70%),
+      radial-gradient(rgba(246,244,239,.10) 1.2px, transparent 1.5px) 0 0 / 30px 30px,
+      linear-gradient(180deg, #0f2038 0%, var(--night) 100%);
   }
-  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+  /* the open ring and dot of the Chhoy "C" logo, very large and faint */
+  .hero::before {
+    content: ""; position: absolute; right: -120px; top: 50%;
+    width: min(72vw, 600px); aspect-ratio: 1; transform: translateY(-50%);
+    background:
+      radial-gradient(circle at 88.8% 50%, rgba(229,90,48,.95) 0 6%, transparent 6.4%),
+      conic-gradient(from 145deg, rgba(246,244,239,.1) 0 250deg, transparent 250deg);
+    -webkit-mask: radial-gradient(circle, transparent 54%, #000 55%);
+    mask: radial-gradient(circle, transparent 54%, #000 55%);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
   h1 {
     margin: 0 0 18px; font-family: var(--serif); font-weight: 900;
     font-size: clamp(3.2rem, 8.5vw, 6.4rem); line-height: .95; letter-spacing: -0.015em;
-    background: linear-gradient(180deg, #fff4d6 10%, var(--gold) 60%, var(--ember) 100%);
+    background: linear-gradient(180deg, #ffffff 15%, #ffd9c6 65%, #ff9a72 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(0 4px 24px rgba(20,15,51,.55));
   }
@@ -160,7 +172,7 @@
   <div class="wrap">
     <div>
       <h1>Chhoy Games</h1>
-      <p class="lead">Free strategy games you can play in your browser or install on Android.</p>
+      <p class="lead">Free strategy games you can play right in your browser.</p>
       <div class="actions">
         <a class="btn" href="#games">Browse games</a>
         <a class="btn ghost" href="#about">Why play here</a>
@@ -185,9 +197,9 @@
         <p>The games work on a phone, a tablet or a computer.</p>
       </div>
       <div class="card">
-        <svg viewBox="0 0 48 48" fill="none" stroke="#f08a4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 8v24M14 24l10 10 10-10M10 40h28"/></svg>
-        <h3>Android app</h3>
-        <p>Games with an Android app have a download button on their card.</p>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#f08a4b" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l5.5 11.5L42 19l-9 8.7L35 40l-11-6-11 6 2-12.3-9-8.7 12.5-1.5z"/></svg>
+        <h3>Free to play</h3>
+        <p>Every game on this site is free to play.</p>
       </div>
     </div>
   </div>
@@ -198,7 +210,7 @@
     <h2>Our games</h2>
     <p class="sub">Choose a game.</p>
     <!-- TO ADD A GAME: copy this whole <article> block, paste it below it,
-         then change the picture, the name, the text and the button links. -->
+         then change the picture, the name, the text and the link. -->
     <article class="feature">
       <img src="img/shield.png" alt="" width="513" height="520">
       <div>
@@ -206,9 +218,6 @@
         <p>Build your village, train your army and defend it when raiders arrive. Then lead your soldiers into enemy villages to win coins and food.</p>
         <div class="actions">
           <a class="btn" href="https://miyampv8-code.github.io/chhoy-clan/">Play in browser</a>
-          <!-- when this game's APK is ready, remove these comment marks:
-          <a class="btn ghost" href="https://github.com/miyampv8-code/chhoy-clan/releases/latest/download/chhoy-clan.apk">Download for Android</a>
-          -->
           <!-- when it is on Google Play, add a "Google Play" button here -->
         </div>
       </div>
